@@ -1,0 +1,32 @@
+#descragamos apache2, mariadb , php, php mysql
+sudo apt install apache 2
+sudo apt install php
+sudo apt instal php-mysql
+#crea un usuario, contraseña y dominio
+sudo mysql -u root -p -e "CREATE USER 'wordpress_user'@'localhost' IDENTIFIED BY 'wordpressSuperSecurePassword'; CREATE DATABASE wordpress_db CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;GRANT ALL PRIVILEGES ON wordpress_db.* TO 'wordpress_user'@'localhost';"
+#dar inicio a los servios
+#verificar que los servicion se encuentren enable
+sudo systemctl star apache2
+sudo systemctl status apache2
+sudo systemctl star mariadb
+sudo systemctl status mariadb
+#copia y mueve el archivo lates.tar.gz a el directorio /var/www/html
+sudo mv lates.targ.gz /var/www/html
+#descomprime el contenido
+sudo tar -xzvf lates.tar.gz
+#cambia los permisos de grupos
+sudo chmod -R www-data:www-data wordpress/
+#entra en el dir apache2 y cabia la configuracion, para ello copia e archivo de configuracion
+~/etc/apache2
+cd sites-available
+sudo cp -000-defaul.conf wordpress.conf
+sudo nano wordpress.conf
+cd sites-available
+sudo a2ensite wordpress.conf
+#cambia los permisos
+sudo chmod -R 775 wordpress
+#copia el archivo de ejmplo de configuracion en el dir /var/www/html/wordpress
+sudo cp wp-config-sample.html wp-config.html 
+#editamos el archivo para apuntar al locahost
+nano wp-config.html 
+#verificamos en el navegador localhost
